@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma’lumotlarni intellektual tahlil qilish — 11-sinf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCE5EE; --surface:#F6F9FC; --surface2:#E8EEF5; --ink:#1B2552; --muted:#56608A;
+  --gold:#E2A70F; --gold-soft:#FBEBB8; --teal:#14907C; --teal-soft:#C8EDE5;
+  --coral:#D9472F; --coral-soft:#F8D6CF; --line:#C3CFDD; --violet:#6A4CC9;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111833; --surface:#1A2348; --surface2:#222D5A; --ink:#EEF1FB; --muted:#A5AED3;
+    --gold:#F4C23A; --gold-soft:#4A3C12; --teal:#3CC9AF; --teal-soft:#123F3A;
+    --coral:#FF7A62; --coral-soft:#4A1F1A; --line:#2F3B6E; --violet:#9C85F2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111833; --surface:#1A2348; --surface2:#222D5A; --ink:#EEF1FB; --muted:#A5AED3;
+  --gold:#F4C23A; --gold-soft:#4A3C12; --teal:#3CC9AF; --teal-soft:#123F3A;
+  --coral:#FF7A62; --coral-soft:#4A1F1A; --line:#2F3B6E; --violet:#9C85F2;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:Unbounded,"Arial Black",system-ui,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+img,svg,canvas{max-width:100%}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+.bar .logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+.xp{flex:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.xpTrack{width:min(220px,40vw);height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.xpFill{height:100%;width:0;background:var(--gold);transition:width .5s}
+.xpNum{font-weight:800;font-size:15px;min-width:64px;text-align:right}
+.theme{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:4px 10px}
+
+main{max-width:980px;margin:0 auto;padding:0 18px 80px}
+section{padding:56px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.sec-n{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;color:var(--surface);background:var(--ink);border-radius:8px;padding:3px 9px}
+h2{font-size:clamp(24px,4vw,34px)}
+.lead{color:var(--muted);max-width:62ch;margin:6px 0 22px}
+.btn{border:none;background:var(--ink);color:var(--surface);border-radius:12px;padding:12px 20px;font-weight:800}
+.btn.gold{background:var(--gold);color:#1B2552}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:22px}
+
+/* HERO */
+.hero{padding:34px 0 0}
+.hero h1{font-size:clamp(30px,6.4vw,62px);font-weight:800;letter-spacing:-.01em;max-width:16ch}
+.hero p{max-width:56ch;color:var(--muted);margin:14px 0 20px}
+.mine{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+#sieve{display:block;width:100%;height:360px}
+.mine-ui{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chip{background:var(--gold-soft);color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:800}
+.legend{position:absolute;top:12px;left:16px;font-size:14px;color:var(--muted)}
+
+/* hook */
+.hook{background:var(--ink);color:var(--surface);border-radius:24px;padding:clamp(22px,4vw,40px);margin-bottom:40px}
+.hero .hook h1{color:var(--surface);max-width:18ch}
+.hero .hook p{color:inherit;opacity:.88;margin:12px 0 18px}
+.hero .hook .kick{font-weight:800;opacity:1;color:var(--gold);margin:0 0 10px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.pick{border:2px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;border-radius:14px;padding:12px 6px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s,background .2s}
+.pick .e{font-size:34px;line-height:1.2}
+.pick.sel{background:var(--gold);color:#1B2552;border-color:var(--gold);transform:translateY(-4px) rotate(-2deg)}
+.pick:disabled:not(.sel){opacity:.35;cursor:default}
+.guess{margin-top:20px;min-height:32px;font-size:clamp(18px,2.6vw,22px);font-weight:700;max-width:60ch}
+.guess .big{display:block;font-family:Unbounded,sans-serif;font-size:clamp(20px,3.4vw,28px);color:var(--gold);margin-bottom:6px}
+.go{margin-top:16px}
+.hero2{font-size:clamp(22px,3.6vw,32px);max-width:24ch}
+
+/* methods explorer */
+.mx{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-bottom:24px}
+.mtabs{display:flex;flex-direction:column;gap:8px}
+.mtab{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;font-size:16px;transition:background .2s,transform .2s}
+.mtab .e{font-size:26px}
+.mtab .ck{margin-left:auto;font-size:14px;opacity:0}
+.mtab.seen .ck{opacity:1}
+.mtab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);transform:translateX(6px)}
+.mview{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:24px;min-height:340px;display:flex;flex-direction:column;gap:14px}
+.mview h3{font-size:clamp(22px,3vw,30px);display:flex;align-items:center;gap:12px}
+.mview h3 .e{font-size:44px}
+.mview .d{font-size:19px;font-weight:600;margin:0}
+.vz{background:var(--surface2);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-size:30px;min-height:130px}
+.vz .arr{color:var(--muted);font-size:26px}
+.vz .boxes{display:flex;gap:10px;flex-wrap:wrap}
+.vz .bx{background:var(--surface);border:2px dashed var(--line);border-radius:12px;padding:8px 12px;text-align:center;font-size:26px;animation:pop .5s both}
+.vz .bx small{display:block;font-size:13px;font-weight:800;color:var(--muted)}
+.vz .bx:nth-child(2){animation-delay:.15s}.vz .bx:nth-child(3){animation-delay:.3s}
+.vz .pct{font-size:17px;font-weight:800;background:var(--gold-soft);border-radius:99px;padding:6px 14px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:120px}
+.bars div{width:42px;background:var(--teal);border-radius:8px 8px 0 0;position:relative;animation:grow .6s both}
+.bars div span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--muted)}
+.bars div.q{background:transparent;border:3px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px}
+.sheep span{display:inline-block;padding:4px;border-radius:50%}
+.sheep .w{outline:4px solid var(--coral);animation:shake .6s 2}
+.ex{background:var(--teal-soft);border-radius:12px;padding:12px 16px;font-size:17px}
+.ask{font-size:16px;color:var(--muted);font-weight:700;margin:0}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (max-width:700px){
+  .mx{grid-template-columns:1fr}
+  .mtabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .mtab{flex:0 0 auto}
+  .mtab[aria-selected="true"]{transform:translateY(-3px)}
+}
+
+/* analogy */
+.analogy{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.analogy div{padding:20px;border-right:2px solid var(--line)}
+.analogy div:last-child{border-right:none}
+.analogy .big{font-size:40px}
+.analogy b{display:block;font-family:Unbounded,sans-serif;font-size:17px;margin:6px 0 2px}
+.analogy span{color:var(--muted);font-size:16px}
+.def{margin-top:18px;font-size:20px;font-weight:600;max-width:60ch}
+.def mark{background:var(--gold-soft);color:var(--ink);padding:0 4px;border-radius:4px}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;border:none;background:none;padding:0;color:inherit;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--line)}
+.front{background:var(--surface)}
+.front .ic{font-size:44px}
+.front b{font-family:Unbounded,sans-serif;font-size:16px}
+.front small{color:var(--muted);font-size:13px}
+.back{background:var(--teal-soft);transform:rotateY(180deg);font-size:16px;font-weight:600}
+
+/* methods */
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.m{background:var(--surface);border-radius:16px;padding:16px;border:2px solid var(--line)}
+.m .ic{font-size:32px}
+.m b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin:6px 0 4px}
+.m span{font-size:15px;color:var(--muted)}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.scenario{font-size:21px;font-weight:700;min-height:66px;margin:6px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:800}
+.opt.ok{background:var(--teal-soft);border-color:var(--teal)}
+.opt.no{background:var(--coral-soft);border-color:var(--coral)}
+.fb{min-height:28px;margin-top:12px;font-weight:700}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--surface2);display:block}
+.dots i.ok{background:var(--teal)} .dots i.no{background:var(--coral)}
+
+/* cluster */
+.cl-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+#cl{width:100%;height:auto;background:var(--surface2);border-radius:14px}
+.steps-txt{font-size:16px;color:var(--muted)}
+.steps-txt b{color:var(--ink)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.st{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;transition:.3s}
+.st .ic{font-size:30px}
+.st b{display:block;font-size:15px;font-family:Unbounded,sans-serif}
+.st small{color:var(--muted);font-size:13px}
+.st.on{border-color:var(--gold);background:var(--gold-soft)}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:16px}
+th,td{padding:9px 12px;border-bottom:2px solid var(--line);text-align:left}
+th{font-family:Unbounded,sans-serif;font-size:13px;color:var(--muted);font-weight:500}
+tr.bad td{background:var(--coral-soft)}
+tr.gone{opacity:0;transform:translateX(40px);transition:.5s}
+tr.gone td{padding-top:0;padding-bottom:0;line-height:0;border:none}
+.tag{font-size:12px;font-weight:800;color:var(--coral);margin-left:6px}
+.result{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);font-weight:700;display:none}
+
+/* detective */
+.det-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{font-family:Unbounded,sans-serif;font-size:30px;font-weight:800}
+.timer.low{color:var(--coral)}
+.receipts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.rc{background:var(--surface);border:2px dashed var(--line);border-radius:12px;padding:14px;font-size:16px}
+.rc b{display:block;font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:6px}
+.blur .rc,.blur .opts{filter:blur(6px);pointer-events:none;user-select:none}
+
+/* quiz */
+.q{font-size:20px;font-weight:700;margin:4px 0 14px}
+.qbar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar div{height:100%;background:var(--violet);width:0;transition:width .4s}
+.badge{text-align:center;padding:12px}
+.badge .medal{font-size:84px;line-height:1}
+.badge h3{font-size:24px;margin:8px 0}
+
+.final{margin-top:56px;background:var(--ink);color:var(--surface);border-radius:22px;padding:30px}
+.final h2{color:var(--gold)}
+.final p{font-size:20px;max-width:58ch}
+
+@media (max-width:700px){
+  body{font-size:17px}
+  .analogy{grid-template-columns:1fr}
+  .analogy div{border-right:none;border-bottom:2px solid var(--line)}
+  .analogy div:last-child{border-bottom:none}
+  .cl-wrap{grid-template-columns:1fr}
+  .pipe{grid-template-columns:repeat(2,1fr)}
+  .bar .logo{display:none}
+  #sieve{height:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo">⛏️ Data Mining · 11-sinf</div>
+  <div class="xp">
+    <span aria-hidden="true">🪙</span>
+    <div class="xpTrack"><div class="xpFill" id="xpFill"></div></div>
+    <div class="xpNum" id="xpNum">0 XP</div>
+    <button class="theme" id="themeBtn" aria-label="Rejimni almashtirish">🌓</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hook">
+    <p class="kick">📱 Dars bitta sinov bilan boshlanadi</p>
+    <h1>Telefoningiz sizni o‘zingizdan yaxshiroq biladi</h1>
+    <p>Ishonmaysizmi? O‘zingizga yoqadigan <b>3 ta</b> narsani tanlang — kompyuter sizni «o‘qib» beradi.</p>
+    <div class="picks" id="picks"></div>
+    <div class="guess" id="guess" aria-live="polite">Tanlandi: 0 / 3</div>
+    <button class="btn gold go" id="pickReset" hidden>↺ Boshqa narsa tanlash</button>
+  </div>
+  <h2 class="hero2">Qanday bildi? Javob — ma’lumotlardan «oltin» qazishda</h2>
+  <p>Ma’lumotlarni intellektual tahlil qilish (Data Mining) — juda ko‘p ma’lumot ichidan foydali, yashirin qonuniyatlarni topish. Elakni ishga tushirib ko‘ring 👇</p>
+  <div class="mine">
+    <div class="legend">0 va 1 — oddiy ma’lumot · 🟡 — foydali bilim</div>
+    <canvas id="sieve" aria-label="Ma’lumot elagi animatsiyasi"></canvas>
+    <div class="mine-ui">
+      <button class="btn gold" id="siftBtn">⛏️ Ma’lumotni elash</button>
+      <span class="chip" id="goldCount">Topilgan oltin: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="nima">
+  <div class="sec-h"><span class="sec-n">1</span><h2>Bu nima?</h2></div>
+  <p class="lead">Oltin qazuvchi tonnalab tuproqni elab, bir necha gramm oltin topadi. Kompyuter ham xuddi shunday ishlaydi.</p>
+  <div class="analogy">
+    <div><div class="big">🏔️</div><b>Tuproq</b><span>= millionlab ma’lumot: xaridlar, baholar, layklar</span></div>
+    <div><div class="big">🪣</div><b>Elak</b><span>= algoritm, ya’ni kompyuter dasturi</span></div>
+    <div><div class="big">🪙</div><b>Oltin</b><span>= foydali bilim va qonuniyat</span></div>
+  </div>
+  <p class="def">Data Mining — <mark>katta ma’lumotlar ichidan yashirin qonuniyatlarni avtomatik topish</mark> jarayoni.</p>
+</section>
+
+<!-- 2 -->
+<section id="misollar">
+  <div class="sec-h"><span class="sec-n">2</span><h2>U bizning hayotimizda</h2></div>
+  <p class="lead">Kartochkani bosing va javobni oching. Har bir ochilgan karta uchun +2 XP.</p>
+  <div class="flips" id="flips"></div>
+</section>
+
+<!-- 3 -->
+<section id="usullar">
+  <div class="sec-h"><span class="sec-n">3</span><h2>Beshta asosiy usul</h2></div>
+  <p class="lead">Har bir usulni bosib oching — beshtasini ham ko‘rsangiz ✅ belgilar to‘ladi. Keyin o‘yinda kuchingizni sinang.</p>
+  <div class="mx">
+    <div class="mtabs" id="mtabs" role="tablist"></div>
+    <div class="mview" id="mview" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="game-top">
+      <h3>🎯 Usulni top</h3>
+      <div class="dots" id="gDots"></div>
+    </div>
+    <div class="scenario" id="scen"></div>
+    <div class="opts" id="gOpts"></div>
+    <div class="fb" id="gFb"></div>
+    <button class="btn" id="gNext" style="margin-top:10px;display:none">Keyingi vaziyat</button>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="klaster">
+  <div class="sec-h"><span class="sec-n">4</span><h2>Kompyuter qanday guruhlaydi?</h2></div>
+  <p class="lead">Har bir nuqta — bitta o‘quvchi: gorizontal — matematika bali, vertikal — sport bilan shug‘ullanish soati. Avval o‘zingiz taxmin qiling, keyin kompyuter guruhlarni o‘zi topadi.</p>
+  <div class="cl-wrap">
+    <svg id="cl" viewBox="0 0 400 300" role="img" aria-label="Klasterlash diagrammasi"></svg>
+    <div>
+      <p class="q" style="font-size:18px;margin:0 0 10px">🤔 Taxmin qiling: rasmda nechta guruh bor?</p>
+      <div class="opts" id="clGuess"></div>
+      <div class="fb" id="clGfb"></div>
+      <p class="steps-txt" id="clTxt"><b>Hozir:</b> 39 o‘quvchi aralash turibdi, rang yo‘q.</p>
+      <button class="btn gold" id="clBtn" disabled>🤖 Guruhlash</button>
+      <button class="btn" id="clReset" style="margin-left:6px">↺ Qaytadan</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="bosqich">
+  <div class="sec-h"><span class="sec-n">5</span><h2>To‘rt bosqich</h2></div>
+  <p class="lead">Xom ma’lumotda doim xatolar bo‘ladi. Tugmani bosib, jarayonni bosqichma-bosqich bajaring.</p>
+  <div class="pipe" id="pipe">
+    <div class="st on"><div class="ic">📥</div><b>Yig‘ish</b><small>jadval, sayt, sensor</small></div>
+    <div class="st"><div class="ic">🧹</div><b>Tozalash</b><small>xato va takrorni o‘chirish</small></div>
+    <div class="st"><div class="ic">🔍</div><b>Tahlil</b><small>qonuniyat qidirish</small></div>
+    <div class="st"><div class="ic">💡</div><b>Xulosa</b><small>qaror qabul qilish</small></div>
+  </div>
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>O‘quvchi</th><th>Uy vazifasi (soat/kun)</th><th>Imtihon bali</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <button class="btn gold" id="pipeBtn" style="margin-top:14px">🧹 Tozalash</button>
+    <div class="result" id="pipeRes"></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="detektiv">
+  <div class="sec-h"><span class="sec-n">6</span><h2>Data detektiv</h2></div>
+  <p class="lead">Kantselyariya do‘koni cheklari. Qonuniyatni 2 daqiqada topamiz! Tez topsangiz — ko‘proq XP.</p>
+  <div class="panel">
+    <div class="det-top">
+      <div class="timer" id="timer">2:00</div>
+      <button class="btn gold" id="detStart">▶ Boshlash</button>
+    </div>
+    <div class="blur" id="detBody">
+      <div class="receipts">
+        <div class="rc"><b>🧾 Ali</b>daftar, ruchka</div>
+        <div class="rc"><b>🧾 Vali</b>daftar, ruchka, chizg‘ich</div>
+        <div class="rc"><b>🧾 Sardor</b>daftar, ruchka, qalam</div>
+        <div class="rc"><b>🧾 Nodira</b>qalam, o‘chirg‘ich</div>
+        <div class="rc"><b>🧾 Madina</b>daftar, ruchka, o‘chirg‘ich</div>
+        <div class="rc"><b>🧾 Jasur</b>qalam, o‘chirg‘ich, chizg‘ich</div>
+      </div>
+      <div class="opts" id="detOpts"></div>
+    </div>
+    <div class="fb" id="detFb"></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="test">
+  <div class="sec-h"><span class="sec-n">7</span><h2>Yakuniy sinov</h2></div>
+  <p class="lead">5 ta savol. Har biri +10 XP. Hammasini topsangiz — «Data detektiv» unvoni!</p>
+  <div class="panel" id="quiz"></div>
+</section>
+
+<div class="final">
+  <h2>Bir gapda xulosa</h2>
+  <p>Data Mining — kompyuterga ko‘p ma’lumotdan «aqlli xulosa» chiqarishni o‘rgatish. Siz har kuni YouTube, bank kartasi yoki do‘konda uning natijasini ko‘rasiz.</p>
+  <p style="font-size:16px;opacity:.8">🏠 Uyga vazifa: oilangizning bir haftalik xaridlarini yozing va bitta assotsiatsiya qoidasini toping.</p>
+</div>
+</main>
+
+<script>
+(function(){
+/* ---------- theme ---------- */
+const root=document.documentElement;
+document.getElementById('themeBtn').onclick=()=>{
+  const dark=root.getAttribute('data-theme')? root.getAttribute('data-theme')==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme',dark?'light':'dark');
+};
+const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
+
+/* ---------- XP ---------- */
+let xp=0; const XPMAX=150;
+function addXP(n){xp+=n;document.getElementById('xpNum').textContent=xp+' XP';
+  document.getElementById('xpFill').style.width=Math.min(100,xp/XPMAX*100)+'%';}
+
+/* ---------- HERO sieve ---------- */
+const cv=document.getElementById('sieve'),cx=cv.getContext('2d');
+let W,H,parts=[],stuck=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}
+size();addEventListener('resize',size);
+function sift(n){
+  for(let i=0;i<n;i++){
+    const gold=Math.random()<0.07;
+    parts.push({x:Math.random()*W,y:-Math.random()*H*0.8,v:1.2+Math.random()*2,gold,ch:Math.random()<.5?'0':'1',a:1,rest:false,
+      tx:0});
+  }
+}
+let sieveY;
+function loop(){
+  sieveY=H*0.62;
+  cx.clearRect(0,0,W,H);
+  // sieve
+  cx.strokeStyle=css('--muted');cx.lineWidth=2;cx.setLineDash([6,6]);
+  cx.beginPath();cx.moveTo(14,sieveY);cx.lineTo(W-14,sieveY);cx.stroke();cx.setLineDash([]);
+  cx.font='800 15px Nunito, sans-serif';cx.textAlign='center';
+  for(const p of parts){
+    if(p.gold){
+      if(!p.rest){p.y+=p.v;if(p.y>=sieveY-9){p.y=sieveY-9;p.rest=true;stuck++;
+        document.getElementById('goldCount').textContent='Topilgan oltin: '+stuck;}}
+      cx.fillStyle=css('--gold');cx.beginPath();cx.arc(p.x,p.y,8,0,7);cx.fill();
+      cx.strokeStyle=css('--ink');cx.lineWidth=1.5;cx.stroke();
+    }else{
+      p.y+=p.v; if(p.y>sieveY) p.a-=0.03;
+      cx.globalAlpha=Math.max(0,p.a);cx.fillStyle=css('--muted');cx.fillText(p.ch,p.x,p.y);cx.globalAlpha=1;
+    }
+  }
+  parts=parts.filter(p=>p.gold||p.a>0);
+  requestAnimationFrame(loop);
+}
+sift(90);loop();
+let siftedOnce=false;
+document.getElementById('siftBtn').onclick=()=>{sift(160);if(!siftedOnce){siftedOnce=true;addXP(5);}};
+
+/* ---------- hook: mind reader ---------- */
+const P=[['⚽','Futbol','s'],['🏀','Basketbol','s'],['🎮','O‘yinlar','t'],['💻','Dasturlash','t'],['🎵','Musiqa','a'],['🎨','Rasm chizish','a'],['📚','Kitob','o'],['🧪','Kimyo','o'],['🍔','Burger','f'],['🍕','Pitsa','f']];
+const G={
+ s:['Siz — sportchisiz! ⚽','Lentangizga gol lavhalari va kechki sport yangiliklari chiqadi. Sizga yangi krossovka reklamasi ham keladi 😉'],
+ t:['Siz — texnoman! 💻','Sizga yangi telefon obzorlari, o‘yin strimlari va «1 kunda dasturchi bo‘ling» videolari tavsiya qilinadi 😄'],
+ a:['Siz — ijodkorsiz! 🎨','Sizga yangi qo‘shiqlar, chizish darslari va estetik videolar chiqadi.'],
+ o:['Siz — bilimdonsiz! 📚','Sizga ilmiy faktlar, DTM testlari va «bilasizmi?» videolari tavsiya qilinadi.'],
+ f:['Siz — gurmansiz! 🍔','Kechki 8 da sizga albatta yetkazib berish xizmatining aksiyasi keladi 😋']
+};
+const pw=document.getElementById('picks'),gu=document.getElementById('guess'),pr2=document.getElementById('pickReset');
+let chosen=[],hookXP=false;
+P.forEach(p=>{const b=document.createElement('button');b.className='pick';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="e">${p[0]}</span>${p[1]}`;
+  b.onclick=()=>{if(chosen.length>=3)return;
+    if(b.classList.contains('sel')){b.classList.remove('sel');b.setAttribute('aria-pressed','false');chosen=chosen.filter(x=>x!==p);}
+    else{b.classList.add('sel');b.setAttribute('aria-pressed','true');chosen.push(p);}
+    gu.textContent='Tanlandi: '+chosen.length+' / 3';
+    if(chosen.length===3)reveal();};
+  pw.appendChild(b);});
+function reveal(){
+  [...pw.children].forEach(x=>x.disabled=true);
+  let d=0;gu.textContent='🤖 Ma’lumotlar tahlil qilinmoqda';
+  const t=setInterval(()=>{d++;gu.textContent='🤖 Ma’lumotlar tahlil qilinmoqda'+'.'.repeat(d%4);},250);
+  setTimeout(()=>{clearInterval(t);
+    const cnt={};chosen.forEach(p=>cnt[p[2]]=(cnt[p[2]]||0)+1);
+    const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    const pct=78+Math.floor(Math.random()*19);
+    gu.innerHTML=`<span class="big">${G[top][0]}</span>${G[top][1]}<br><br>🔍 Siz kabi tanlov qilganlarning <b>${pct}%</b> i aynan shu videolarni ko‘radi. YouTube va TikTok ham xuddi shunday «fikr o‘qiydi».`;
+    pr2.hidden=false;if(!hookXP){hookXP=true;addXP(5);}
+  },1800);
+}
+pr2.onclick=()=>{chosen=[];[...pw.children].forEach(x=>{x.disabled=false;x.classList.remove('sel');x.setAttribute('aria-pressed','false');});
+  gu.textContent='Tanlandi: 0 / 3';pr2.hidden=true;};
+
+/* ---------- flip cards ---------- */
+const flips=[
+ ['🛒','Do‘kon','Non olganlarning ko‘pi sut ham oladi — shuning uchun ular yonma-yon qo‘yiladi.'],
+ ['📱','YouTube, TikTok','Siz ko‘rgan videolarga qarab yangi video tavsiya qilinadi. Ha, «yana 5 daqiqa» shu yerdan 😅'],
+ ['🏦','Bank','Kartadan g‘alati xarid bo‘lsa (tunda, boshqa davlatda) — firibgarlik deb to‘xtatadi.'],
+ ['🌦️','Ob-havo','O‘tgan yillar ma’lumotidan ertangi havo bashorat qilinadi.'],
+ ['🏫','Maktab','Davomat va baholardan qaysi o‘quvchi imtihonda qiynalishi oldindan aniqlanadi.'],
+ ['🚕','Taksi ilovasi','Qaysi soatda, qaysi ko‘chada buyurtma ko‘p bo‘lishini oldindan biladi.']
+];
+const fw=document.getElementById('flips');
+flips.forEach(f=>{
+  const b=document.createElement('button');b.className='flip';b.setAttribute('aria-label',f[1]+': javobni ochish');
+  b.innerHTML=`<div class="flip-in"><div class="face front"><div class="ic">${f[0]}</div><div><b>${f[1]}</b><br><small>Bu yerda Data Mining nima qiladi?</small></div></div><div class="face back">${f[2]}</div></div>`;
+  let got=false;b.onclick=()=>{b.classList.toggle('open');if(!got){got=true;addXP(2);}};
+  fw.appendChild(b);
+});
+
+/* ---------- methods + game ---------- */
+const M=[
+ ['🏷️','Tasniflash','Ma’lumotni oldindan ma’lum guruhlarga ajratish'],
+ ['🫧','Klasterlash','O‘xshashlarni o‘zi guruhlaydi, guruhlar oldindan noma’lum'],
+ ['🔗','Assotsiatsiya','«A bo‘lsa — B ham bo‘ladi» qoidasi'],
+ ['📈','Bashorat','O‘tmishga qarab kelajakni aytish'],
+ ['🚨','Anomaliya','G‘ayrioddiy, shubhali holatni topish']
+];
+const MV=[
+ {v:`<div class="vz"><div>📧📧📧📧📧</div><div class="arr">➜</div><div class="boxes"><div class="bx"><small>📥 Kiruvchi</small>📧📧📧</div><div class="bx"><small>🗑️ Spam</small>📧📧</div></div></div>`,
+  ex:'📬 Gmail har bir xatni «Kiruvchi» yoki «Spam» qutisiga o‘zi joylaydi. Qutilar oldindan ma’lum.',ask:'🤔 Savol: Telefoningizdagi galereya rasmlarni «odamlar», «hayvonlar» deb ajratadimi?'},
+ {v:`<div class="vz"><div>🍎🍌🍇🍎🍇🍌🍎</div><div class="arr">➜</div><div class="boxes"><div class="bx">🍎🍎🍎</div><div class="bx">🍌🍌</div><div class="bx">🍇🍇</div></div></div>`,
+  ex:'🛍️ Kompyuterga «olma», «banan» deb aytilmaydi — u o‘xshashlarni o‘zi topib, guruhlaydi.',ask:'🤔 Savol: Sinfimizni qiziqishlar bo‘yicha qanday guruhlarga ajratish mumkin?'},
+ {v:`<div class="vz"><div>🍟 ➕ 🥤</div><div class="pct">10 kishidan 8 tasi birga oladi</div></div>`,
+  ex:'🍔 Shuning uchun kafelarda «Kombo» to‘plamlar sotiladi: kartoshka fri olsangiz, kola ham taklif qilinadi.',ask:'🤔 Savol: Maktab bufetida qaysi narsalar doim birga olinadi?'},
+ {v:`<div class="vz"><div class="bars"><div style="height:45px"><span>Sen</span></div><div style="height:65px"><span>Okt</span></div><div style="height:85px"><span>Noy</span></div><div class="q" style="height:105px">?<span>Dek</span></div></div></div>`,
+  ex:'📊 Har oy sotuv oshib boryapti — demak, dekabrda yana oshadi. Ob-havo ham, taksi narxi ham shunday bashorat qilinadi.',ask:'🤔 Savol: Sizning choraklik bahongizni oldindan bashorat qilsa bo‘ladimi?'},
+ {v:`<div class="vz sheep"><span>🐑</span><span>🐑</span><span>🐑</span><span class="w">🐺</span><span>🐑</span><span>🐑</span></div>`,
+  ex:'🚨 Hamma qo‘ylar orasida bitta bo‘ri! Bank ham minglab oddiy to‘lovlar orasidan bitta shubhalisini shunday topadi.',ask:'🤔 Savol: Sinf jurnalida qanday «anomaliya» bo‘lishi mumkin?'}
+];
+const mt=document.getElementById('mtabs'),mv=document.getElementById('mview');
+function showM(k){
+  [...mt.children].forEach((t,i)=>t.setAttribute('aria-selected',i===k?'true':'false'));
+  const tab=mt.children[k];if(!tab.classList.contains('seen')){tab.classList.add('seen');addXP(2);}
+  mv.innerHTML=`<h3><span class="e">${M[k][0]}</span>${M[k][1]}</h3><p class="d">${M[k][2]}</p>${MV[k].v}<div class="ex">${MV[k].ex}</div><p class="ask">${MV[k].ask}</p>`;
+}
+M.forEach((m,k)=>{const b=document.createElement('button');b.className='mtab';b.setAttribute('role','tab');
+  b.innerHTML=`<span class="e">${m[0]}</span>${m[1]}<span class="ck">✅</span>`;b.onclick=()=>showM(k);mt.appendChild(b);});
+showM(0);
+const S=[
+ ['Pochta xatni «spam» yoki «spam emas» papkasiga joylaydi.',0],
+ ['Chips olgan odamlar ko‘pincha kola ham oladi.',2],
+ ['Bank kartasidan tungi soat 3 da boshqa davlatda 20 mln so‘m yechildi.',4],
+ ['Do‘kon keyingi oyda qancha muzqaymoq sotilishini hisoblaydi.',3],
+ ['Ilova foydalanuvchilarni qiziqishiga qarab guruhlarga ajratdi — guruhlar soni oldindan aytilmagan.',1],
+ ['Shifokor dasturi rentgen rasmiga qarab «sog‘lom» yoki «kasal» deb belgilaydi.',0]
+];
+let gi=0;const gd=document.getElementById('gDots');
+S.forEach(()=>gd.appendChild(document.createElement('i')));
+function showS(){
+  const s=S[gi];document.getElementById('scen').textContent=(gi+1)+'/'+S.length+'. '+s[0];
+  const o=document.getElementById('gOpts');o.innerHTML='';document.getElementById('gFb').textContent='';
+  document.getElementById('gNext').style.display='none';
+  M.forEach((m,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=m[0]+' '+m[1];
+    b.onclick=()=>{
+      [...o.children].forEach(x=>x.disabled=true);
+      const ok=k===s[1];b.classList.add(ok?'ok':'no');o.children[s[1]].classList.add('ok');
+      gd.children[gi].className=ok?'ok':'no';
+      document.getElementById('gFb').textContent=ok?'✅ To‘g‘ri! +10 XP':'❌ Bu yerda «'+M[s[1]][1]+'» kerak edi.';
+      if(ok)addXP(10);
+      const nx=document.getElementById('gNext');
+      if(gi<S.length-1){nx.style.display='inline-block';}
+      else{document.getElementById('gFb').textContent+='  🏁 O‘yin tugadi!';}
+    };o.appendChild(b);});
+}
+document.getElementById('gNext').onclick=()=>{gi++;showS();};
+showS();
+
+/* ---------- clustering ---------- */
+const svg=document.getElementById('cl'),NS='http://www.w3.org/2000/svg';
+const X0=42,X1=390,Y0=12,Y1=262;
+const LBL={s:['🏃 Sportchilar','--gold'],m:['🧮 Matematiklar','--teal'],b:['🦸 Ikkalasi ham','--violet']};
+let pts=[],cents=[],final=false,running=false,clDone=false;
+function rnd(c,s){return c+(Math.random()+Math.random()+Math.random()-1.5)*s;}
+function genPts(){pts=[];[[110,70],[310,210],[310,70]].forEach(c=>{for(let i=0;i<13;i++)pts.push({
+  x:Math.max(X0+10,Math.min(X1-10,rnd(c[0],80))),y:Math.max(Y0+10,Math.min(Y1-10,rnd(c[1],70))),g:-1});});}
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e;}
+const lab=m=>m.x<210?'s':(m.y>140?'m':'b');
+function drawCl(){
+  svg.innerHTML='';const mu=css('--muted'),idx=[css('--gold'),css('--teal'),css('--violet')];
+  el('line',{x1:X0,y1:Y1,x2:X1,y2:Y1,stroke:mu,'stroke-width':2});
+  el('line',{x1:X0,y1:Y1,x2:X0,y2:Y0,stroke:mu,'stroke-width':2});
+  el('text',{x:X1,y:Y1+26,'text-anchor':'end','font-size':13,'font-weight':800,fill:mu},'Matematika bali ➜');
+  el('text',{x:24,y:Y1,'font-size':13,'font-weight':800,fill:mu,transform:`rotate(-90 24 ${Y1})`},'Sport (soat) ➜');
+  pts.forEach(p=>{const c=p.g<0?mu:(final?css(LBL[lab(cents[p.g])][1]):idx[p.g]);
+    const e=el('circle',{cx:p.x,cy:p.y,r:7,fill:c});e.style.transition='fill .4s';});
+  cents.forEach(m=>{
+    el('circle',{cx:m.x,cy:m.y,r:15,fill:css('--surface'),stroke:css('--ink'),'stroke-width':3});
+    el('text',{x:m.x,y:m.y+6,'text-anchor':'middle','font-size':17},'⭐');
+    if(final){const t=el('text',{x:Math.max(80,Math.min(320,m.x)),y:m.y-24,'text-anchor':'middle','font-size':15,'font-weight':800,fill:css('--ink'),
+      stroke:css('--surface2'),'stroke-width':5,'paint-order':'stroke'},LBL[lab(m)][0]);}
+  });
+}
+function assign(){let ch=false;pts.forEach(p=>{let b=0,bd=1e9;cents.forEach((m,i)=>{const d=(p.x-m.x)**2+(p.y-m.y)**2;if(d<bd){bd=d;b=i;}});if(p.g!==b){p.g=b;ch=true;}});return ch;}
+function move(){cents=cents.map((m,i)=>{const g=pts.filter(p=>p.g===i);return g.length?{x:g.reduce((s,p)=>s+p.x,0)/g.length,y:g.reduce((s,p)=>s+p.y,0)/g.length}:m;});}
+genPts();drawCl();
+const clTxt=document.getElementById('clTxt'),clBtn=document.getElementById('clBtn');
+/* guess */
+const gw=document.getElementById('clGuess'),gfb=document.getElementById('clGfb');let guessed=false;
+[2,3,4].forEach(n=>{const b=document.createElement('button');b.className='opt';b.textContent=n+' ta';
+  b.onclick=()=>{if(guessed)return;guessed=true;[...gw.children].forEach(x=>x.disabled=true);
+    if(n===3){b.classList.add('ok');addXP(5);gfb.textContent='👀 Zo‘r ko‘z! Endi kompyuter ham topa oladimi?';}
+    else{b.classList.add('no');gfb.textContent='🤔 Qani, kompyuter nima deydi?';}
+    clBtn.disabled=false;};gw.appendChild(b);});
+clBtn.onclick=function(){
+  if(running)return;running=true;this.disabled=true;final=false;pts.forEach(p=>p.g=-1);
+  /* spread start: first random point, then the farthest ones */
+  cents=[{...pts[Math.floor(Math.random()*pts.length)]}];
+  while(cents.length<3){let best=null,bd=-1;pts.forEach(p=>{const d=Math.min(...cents.map(m=>(p.x-m.x)**2+(p.y-m.y)**2));if(d>bd){bd=d;best=p;}});cents.push({x:best.x,y:best.y});}
+  cents=cents.map(m=>({x:m.x,y:m.y}));drawCl();
+  clTxt.innerHTML='<b>1-qadam:</b> kompyuter 3 ta ⭐ markazni bir-biridan uzoq joylarga qo‘ydi.';
+  let n=1;
+  const t=setInterval(()=>{n++;const ch=assign();if(!ch&&n>2){
+      clearInterval(t);final=true;drawCl();running=false;
+      clTxt.innerHTML='<b>Tayyor!</b> 🟡 sportchilar, 🟢 matematiklar, 🟣 ikkalasi ham. Guruhlar nomini kompyuterga hech kim aytmadi — bu <b>klasterlash</b>.';
+      if(!clDone){clDone=true;addXP(10);}return;}
+    move();drawCl();
+    clTxt.innerHTML='<b>'+n+'-qadam:</b> har bir o‘quvchi eng yaqin ⭐ ga qo‘shildi, ⭐ esa o‘z guruhining o‘rtasiga ko‘chdi.';
+  },1000);
+};
+document.getElementById('clReset').onclick=()=>{if(running)return;cents=[];final=false;genPts();drawCl();clBtn.disabled=false;
+  clTxt.innerHTML='<b>Hozir:</b> 39 o‘quvchi aralash turibdi, rang yo‘q.';};
+
+/* ---------- pipeline ---------- */
+const rows=[
+ ['Aziz','3','92',''],['Malika','1','61',''],['Bobur','—','70','bo‘sh katak'],['Dilnoza','4','97',''],
+ ['Aziz','3','92','takror'],['Sherzod','0.5','48',''],['Laylo','2','350','xato: 100 dan katta'],['Otabek','2','77','']
+];
+const tb=document.getElementById('tb');
+rows.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr data-bad="${r[3]?1:0}"><td>${r[0]}${r[3]?'<span class="tag" hidden>'+r[3]+'</span>':''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`)});
+let stage=0;const stEls=document.querySelectorAll('.st'),pb=document.getElementById('pipeBtn'),pr=document.getElementById('pipeRes');
+pb.onclick=()=>{
+  stage++;stEls.forEach((s,i)=>s.classList.toggle('on',i===stage));
+  if(stage===1){
+    tb.querySelectorAll('tr[data-bad="1"]').forEach(r=>{r.classList.add('bad');r.querySelector('.tag').hidden=false;});
+    pb.textContent='🗑️ Xatolarni o‘chirish';stage=0.5;stEls[1].classList.add('on');
+  }else if(stage===1.5){
+    tb.querySelectorAll('tr.bad').forEach(r=>r.classList.add('gone'));
+    setTimeout(()=>tb.querySelectorAll('tr.gone').forEach(r=>r.remove()),520);
+    pb.textContent='🔍 Tahlil qilish';stage=1;stEls.forEach((s,i)=>s.classList.toggle('on',i===1));
+  }else if(stage===2){
+    [...tb.rows].sort((a,b)=>+b.cells[1].textContent-+a.cells[1].textContent).forEach(r=>tb.appendChild(r));
+    pb.textContent='💡 Xulosa chiqarish';
+  }else if(stage===3){
+    pr.style.display='block';
+    pr.textContent='💡 Qonuniyat: uy vazifasiga ko‘p vaqt ajratgan o‘quvchilar imtihonda yuqori ball olgan. Xulosa: kuniga kamida 2 soat uy vazifasi tavsiya qilinadi.';
+    pb.disabled=true;pb.textContent='✅ Bajarildi';addXP(10);
+  }
+};
+
+/* ---------- detective ---------- */
+const DO=[
+ ['Qalam olganlar albatta chizg‘ich oladi',false],
+ ['Daftar olganlarning hammasi ruchka ham olgan',true],
+ ['Hamma o‘chirg‘ich olgan',false]
+];
+let tLeft=120,tInt=null,detDone=false;
+const timerEl=document.getElementById('timer'),detBody=document.getElementById('detBody'),dfb=document.getElementById('detFb');
+const dopts=document.getElementById('detOpts');
+DO.forEach(d=>{const b=document.createElement('button');b.className='opt';b.textContent=d[0];
+  b.onclick=()=>{if(detDone)return;
+    if(d[1]){detDone=true;clearInterval(tInt);b.classList.add('ok');
+      const bonus=tLeft>60?20:10;addXP(bonus);
+      dfb.textContent='🕵️ Topdingiz! Bu — assotsiatsiya qoidasi: «daftar → ruchka». +'+bonus+' XP';
+      [...dopts.children].forEach(x=>x.disabled=true);}
+    else{b.classList.add('no');b.disabled=true;dfb.textContent='Yo‘q, cheklarni yana bir ko‘zdan kechiring 🔎';}
+  };dopts.appendChild(b);});
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+document.getElementById('detStart').onclick=function(){
+  this.disabled=true;detBody.classList.remove('blur');
+  tInt=setInterval(()=>{tLeft--;timerEl.textContent=fmt(tLeft);timerEl.classList.toggle('low',tLeft<=20);
+    if(tLeft<=0){clearInterval(tInt);if(!detDone){detDone=true;[...dopts.children].forEach(x=>x.disabled=true);
+      dfb.textContent='⏰ Vaqt tugadi! Javob: daftar olganlarning hammasi ruchka ham olgan.';}}},1000);
+};
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['Data Mining nimani anglatadi?',['Ma’lumotlarni o‘chirish','Ma’lumotlardan yashirin qonuniyat topish','Kompyuterni ta’mirlash'],1],
+ ['«Spam / spam emas» — qaysi usul?',['Tasniflash','Klasterlash','Bashorat'],0],
+ ['Guruhlar oldindan noma’lum bo‘lsa, qaysi usul ishlatiladi?',['Assotsiatsiya','Klasterlash','Tasniflash'],1],
+ ['Tahlildan oldin qaysi bosqich bajariladi?',['Xulosa','Tozalash','Reklama'],1],
+ ['Bank shubhali to‘lovni to‘xtatdi. Bu…',['Anomaliyani aniqlash','Bashorat','Klasterlash'],0]
+];
+let qi=0,qok=0;const qz=document.getElementById('quiz');
+function showQ(){
+  if(qi>=Q.length){
+    const all=qok===Q.length;
+    qz.innerHTML=`<div class="badge"><div class="medal">${all?'🏆':qok>=3?'🥈':'📚'}</div><h3>${all?'Siz — Data detektiv!':qok>=3?'Yaxshi natija!':'Yana bir bor urinib ko‘ring'}</h3><p>${qok} / ${Q.length} to‘g‘ri javob · Jami: <b>${xp} XP</b></p><button class="btn" id="qAgain">↺ Testni qayta ishlash</button></div>`;
+    document.getElementById('qAgain').onclick=()=>{qi=0;qok=0;showQ();};return;
+  }
+  const q=Q[qi];
+  qz.innerHTML=`<div class="qbar"><div style="width:${qi/Q.length*100}%"></div></div><div class="q">${qi+1}. ${q[0]}</div><div class="opts"></div><div class="fb"></div>`;
+  const o=qz.querySelector('.opts'),fb=qz.querySelector('.fb');
+  q[1].forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>{[...o.children].forEach(x=>x.disabled=true);
+      if(k===q[2]){b.classList.add('ok');qok++;addXP(10);fb.textContent='✅ To‘g‘ri!';}
+      else{b.classList.add('no');o.children[q[2]].classList.add('ok');fb.textContent='❌ To‘g‘ri javob yashil rangda.';}
+      setTimeout(()=>{qi++;showQ();},1300);};o.appendChild(b);});
+}
+showQ();
+})();
+</script>
+</body>
+</html>

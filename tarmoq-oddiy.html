@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uy, Mehmon va Ko‘cha — Intranet, ekstranet va Internet (10-sinf)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--ink:#1E2A3A;--home:#3B82F6;--key:#F59E0B;--net:#10B981;--pink:#EC4899;--ok:#16A34A;--bad:#EF4444}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1E2A3A;font-family:Nunito,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,.bal{font-family:'Baloo 2',Nunito,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:var(--bg);overflow:hidden;border-radius:8px}
+/* top */
+#top{position:absolute;top:0;left:0;right:0;height:70px;display:flex;align-items:center;gap:14px;padding:0 26px;z-index:10}
+#top .title{font-family:'Baloo 2';font-weight:800;font-size:26px}
+.score{margin-left:auto;display:flex;gap:14px}
+.team{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 8px 6px 18px;font-weight:800;font-size:20px;box-shadow:0 4px 0 #0001;transition:transform .2s}
+.team b{font-family:'Baloo 2';font-size:30px;min-width:30px;text-align:center}
+.team button{border:none;width:36px;height:36px;border-radius:50%;font-size:22px;font-weight:800;color:#fff}
+.team.bump{transform:scale(1.2)}
+.t0 b{color:var(--home)}.t0 button{background:var(--home)}
+.t1 b{color:var(--pink)}.t1 button{background:var(--pink)}
+.icon{border:none;background:#fff;border-radius:14px;width:46px;height:46px;font-size:22px;box-shadow:0 4px 0 #0001}
+/* slides */
+.slide{position:absolute;inset:70px 0 70px;padding:20px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;visibility:hidden;transform:scale(.96);transition:.45s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+h1{font-size:110px;line-height:1;margin:10px 0 20px}
+h2{font-size:68px;line-height:1.05;margin:0 0 18px}
+p{font-size:32px;line-height:1.35;margin:0}
+.big{font-size:190px;line-height:1}
+.tag{display:inline-block;font-weight:800;font-size:24px;padding:8px 22px;border-radius:999px;color:#fff;margin-bottom:12px}
+.btn{border:none;border-radius:22px;padding:18px 34px;font-size:30px;font-weight:800;color:#fff;background:var(--ink);box-shadow:0 6px 0 #0003;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.row{display:flex;gap:28px;justify-content:center}
+.bounce{animation:bo 2s ease-in-out infinite}
+@keyframes bo{50%{transform:translateY(-16px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.on .pop{animation:pop .6s both}
+.on .p1{animation-delay:.2s}.on .p2{animation-delay:.4s}.on .p3{animation-delay:.6s}
+/* tiles */
+.tile{width:430px;border:none;border-radius:36px;padding:30px;color:#fff;box-shadow:0 10px 0 #0002;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .2s}
+.tile:hover{transform:translateY(-6px) rotate(-1deg)}
+.tile .e{font-size:120px;line-height:1}
+.tile .n{font-family:'Baloo 2';font-size:44px;font-weight:800}
+.tile .s{font-size:26px;font-weight:800;min-height:70px;background:#ffffff33;border-radius:18px;padding:8px 16px;width:100%;opacity:0;transition:.4s}
+.tile.open .s{opacity:1}
+.home{background:var(--home)}.key{background:var(--key)}.net{background:var(--net)}
+/* concept slide */
+.concept{display:grid;grid-template-columns:420px 1fr;gap:50px;align-items:center;text-align:left;width:100%;margin-top:10px}
+.facts{display:flex;flex-direction:column;gap:18px}
+.fact{background:#fff;border-radius:26px;padding:20px 28px;font-size:30px;font-weight:700;box-shadow:0 6px 0 #0001;display:flex;gap:18px;align-items:center}
+.fact span{font-size:48px}
+.knock{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap}
+.knock button{border:none;background:#fff;border-radius:18px;padding:12px 20px;font-size:26px;font-weight:800;box-shadow:0 5px 0 #0001}
+.ans{margin-top:16px;font-size:32px;font-weight:800;min-height:46px}
+/* feature reveal */
+.feats{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;width:100%;margin-top:20px}
+.feat{border:none;border-radius:30px;background:#fff;height:400px;box-shadow:0 8px 0 #0001;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.3s}
+.feat .q{font-size:110px}
+.feat .t{font-family:'Baloo 2';font-size:34px;font-weight:800;display:none}
+.feat .d{font-size:24px;font-weight:700;display:none}
+.feat.open{background:var(--net);color:#fff;animation:pop .5s}
+.feat.open .t,.feat.open .d{display:block}
+.feat.open .q{font-size:90px}
+/* game */
+.gcard{width:900px;min-height:220px;background:#fff;border-radius:40px;box-shadow:0 10px 0 #0001;display:flex;align-items:center;gap:30px;padding:30px 44px;text-align:left;margin:16px 0 28px}
+.gcard .e{font-size:110px}
+.gcard p{font-size:40px;font-weight:800}
+.gcard.ok{background:#DCFCE7}.gcard.no{background:#FEE2E2;animation:shake .4s 2}
+.choice{width:330px;border:none;border-radius:30px;padding:20px;color:#fff;font-family:'Baloo 2';font-size:40px;font-weight:800;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center}
+.choice i{font-style:normal;font-size:70px;line-height:1.1}
+.choice:active{transform:translateY(5px)}
+.status{display:flex;gap:30px;align-items:center;font-size:30px;font-weight:800;margin-top:8px}
+.timer{border:none;background:var(--ink);color:#fff;border-radius:999px;padding:10px 30px;font-family:'Baloo 2';font-size:34px;font-weight:800}
+.timer.end{background:var(--bad);animation:shake .4s 3}
+.feedback{font-size:34px;font-weight:800;min-height:50px;margin-top:6px}
+/* true false */
+.tf{width:1100px;background:#fff;border-radius:40px;padding:40px 50px;box-shadow:0 10px 0 #0001;margin:10px 0 26px}
+.tf p{font-size:46px;font-weight:800}
+.tfb{width:300px;font-size:44px}
+/* wheel */
+#wheelWrap{position:relative;width:560px;height:560px}
+#wheel{width:560px;height:560px;transition:transform 4s cubic-bezier(.15,.8,.2,1)}
+#pin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:60px;z-index:2}
+.wq{width:700px;text-align:left;background:#fff;border-radius:34px;padding:34px;box-shadow:0 8px 0 #0001;min-height:300px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* final */
+.podium{display:flex;gap:30px;align-items:flex-end;height:300px;margin:10px 0 20px}
+.pod{width:300px;border-radius:30px 30px 0 0;color:#fff;padding:20px;display:flex;flex-direction:column;align-items:center;transition:height 1s}
+.pod b{font-family:'Baloo 2';font-size:70px;line-height:1}
+.hw{display:flex;gap:26px;margin-top:10px}
+.hw div{background:#fff;border-radius:28px;padding:22px 30px;font-size:26px;font-weight:700;width:560px;text-align:left;box-shadow:0 6px 0 #0001}
+/* bottom */
+#bottom{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:center;gap:18px;z-index:10}
+#dots{display:flex;gap:10px}
+#dots i{width:16px;height:16px;border-radius:50%;background:#1E2A3A33;transition:.3s}
+#dots i.on{background:var(--key);width:44px;border-radius:9px}
+.nav{border:none;width:64px;height:52px;border-radius:16px;background:var(--ink);color:#fff;font-size:26px}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:50}
+#toast{position:absolute;left:50%;top:90px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;font-size:30px;font-weight:800;padding:14px 34px;border-radius:999px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="top">
+  <div class="title">🏠🔑🌍 Uy, Mehmon va Ko‘cha</div>
+  <div class="score">
+   <div class="team t0" data-i="0">💾 Bitlar <b>0</b><button data-d="-1">−</button><button data-d="1">+</button></div>
+   <div class="team t1" data-i="1">🚀 Baytlar <b>0</b><button data-d="-1">−</button><button data-d="1">+</button></div>
+  </div>
+  <button class="icon" id="mute">🔊</button><button class="icon" id="fs">⛶</button>
+ </div>
+
+ <!-- 1 -->
+ <section class="slide">
+  <div class="big bounce" style="margin-top:20px">🏠🔑🌍</div>
+  <h1 class="pop">Uy, Mehmon va Ko‘cha</h1>
+  <p class="pop p1" style="font-size:38px">Intranet, ekstranet va Internetni <b>eng oddiy tilda</b> o‘rganamiz!</p>
+  <p class="pop p2" style="margin:14px 0 30px;color:#6B7280">Informatika · 10-sinf · 2 jamoa bellashadi 🏆</p>
+  <button class="btn pop p3" style="background:var(--key);color:var(--ink)" onclick="go(1)">▶ Boshladik!</button>
+ </section>
+
+ <!-- 2 -->
+ <section class="slide">
+  <h2>Tasavvur qiling: maktabimiz — bu <span style="color:var(--home)">uy</span> 🏫</h2>
+  <p style="margin-bottom:34px">Har bir rasmni bosing — sirini oching!</p>
+  <div class="row">
+   <button class="tile home pop" onclick="this.classList.add('open');ding()"><div class="e">🏠</div><div class="n">Uy ichi</div><div class="s">= INTRANET<br>faqat oila a’zolari</div></button>
+   <button class="tile key pop p1" onclick="this.classList.add('open');ding()"><div class="e">🔑</div><div class="n">Mehmon</div><div class="s">= EKSTRANET<br>faqat o‘z xonasiga kalit</div></button>
+   <button class="tile net pop p2" onclick="this.classList.add('open');ding()"><div class="e">🌍</div><div class="n">Ko‘cha</div><div class="s">= INTERNET<br>hamma uchun ochiq</div></button>
+  </div>
+ </section>
+
+ <!-- 3 Intranet -->
+ <section class="slide">
+  <div class="concept">
+   <div style="text-align:center"><div class="big bounce">🏠</div><span class="tag" style="background:var(--home)">1-sir</span></div>
+   <div>
+    <h2 style="color:var(--home)">INTRANET — uy ichi</h2>
+    <div class="facts">
+     <div class="fact pop"><span>🔒</span>Bitta tashkilot ichidagi yopiq tarmoq</div>
+     <div class="fact pop p1"><span>👩‍🏫</span>Faqat o‘z xodimlari kira oladi</div>
+     <div class="fact pop p2"><span>🏫</span>Misol: o‘qituvchilarning ichki serveri</div>
+    </div>
+    <p style="margin-top:22px;font-weight:800">🚪 Kim eshikni taqillatdi?</p>
+    <div class="knock" data-k="in">
+     <button data-ok="1">👩‍🏫 O‘qituvchi</button><button data-ok="1">👨‍💼 Direktor</button><button data-ok="0">🧑‍🎓 O‘quvchi</button><button data-ok="0">🦹 Xaker</button>
+    </div>
+    <div class="ans"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 4 Extranet -->
+ <section class="slide">
+  <div class="concept">
+   <div style="text-align:center"><div class="big bounce">🔑</div><span class="tag" style="background:var(--key)">2-sir</span></div>
+   <div>
+    <h2 style="color:#B45309">EKSTRANET — mehmon kaliti</h2>
+    <div class="facts">
+     <div class="fact pop"><span>🚪</span>Intranetning mehmonlarga ochilgan qismi</div>
+     <div class="fact pop p1"><span>🔑</span>Har bir mehmon faqat o‘z xonasini ko‘radi</div>
+     <div class="fact pop p2"><span>📒</span>Misol: elektron kundalik — ota-ona faqat o‘z farzandining bahosini ko‘radi</div>
+    </div>
+    <p style="margin-top:22px;font-weight:800">🚪 Kim eshikni taqillatdi?</p>
+    <div class="knock" data-k="ex">
+     <button data-ok="1">👨‍👩‍👧 Ota-ona</button><button data-ok="1">🚚 Hamkor firma</button><button data-ok="0">🦹 Xaker</button>
+    </div>
+    <div class="ans"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 5 Internet -->
+ <section class="slide">
+  <div class="concept">
+   <div style="text-align:center"><div class="big bounce">🌍</div><span class="tag" style="background:var(--net)">3-sir</span></div>
+   <div>
+    <h2 style="color:#047857">INTERNET — katta ko‘cha</h2>
+    <div class="facts">
+     <div class="fact pop"><span>🌐</span>Butun dunyo tarmoqlarining tarmog‘i</div>
+     <div class="fact pop p1"><span>🙌</span>Hamma uchun ochiq — kalit shart emas</div>
+     <div class="fact pop p2"><span>▶️</span>Misol: YouTube, Vikipediya, ob-havo sayti</div>
+    </div>
+    <p style="margin-top:26px;font-size:30px;background:#fff;border-radius:22px;padding:16px 24px">😲 <b>Qiziq:</b> 1969-yilda Internet atigi <b>4 ta kompyuter</b> edi. Bugun — <b>5 milliarddan ortiq</b> odam!</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 6 Features -->
+ <section class="slide">
+  <h2>Internetning 5 ta «super kuchi» 🦸</h2>
+  <p>Kartani bosing — kuchni oching!</p>
+  <div class="feats">
+   <button class="feat"><div class="q">🌍</div><div class="t">Global</div><div class="d">Dunyoning istalgan joyidan ishlaydi</div></button>
+   <button class="feat"><div class="q">👑</div><div class="t">Egasi yo‘q</div><div class="d">Hech kimga tegishli emas — markazlashmagan</div></button>
+   <button class="feat"><div class="q">⚡</div><div class="t">Tez</div><div class="d">Xabar 1 soniyada dunyo bo‘ylab yetadi</div></button>
+   <button class="feat"><div class="q">📍</div><div class="t">Manzilli</div><div class="d">Har bir kompyuterning IP-manzili bor</div></button>
+   <button class="feat"><div class="q">🎬</div><div class="t">Multimedia</div><div class="d">Matn, rasm, ovoz va video</div></button>
+  </div>
+ </section>
+
+ <!-- 7 Game 1 -->
+ <section class="slide" id="g1">
+  <h2 style="margin-bottom:4px">🎮 O‘yin: Uymi, mehmonmi yoki ko‘chami?</h2>
+  <div class="status"><button class="timer" data-s="60">⏱ 1:00</button><span id="g1n">1/8</span><span id="g1s">✅ 0</span></div>
+  <div class="gcard" id="g1card"><div class="e"></div><p></p></div>
+  <div class="row">
+   <button class="choice home" data-c="in"><i>🏠</i>Intranet</button>
+   <button class="choice key" data-c="ex"><i>🔑</i>Ekstranet</button>
+   <button class="choice net" data-c="net"><i>🌍</i>Internet</button>
+  </div>
+  <div class="feedback" id="g1f"></div>
+ </section>
+
+ <!-- 8 Game 2 -->
+ <section class="slide" id="g2">
+  <h2 style="margin-bottom:4px">🤔 Rostmi yoki yolg‘onmi?</h2>
+  <div class="status"><span id="g2n">1/6</span><span id="g2s">✅ 0</span></div>
+  <div class="tf"><p id="g2q"></p></div>
+  <div class="row">
+   <button class="btn tfb" style="background:var(--ok)" data-v="1">✅ Rost</button>
+   <button class="btn tfb" style="background:var(--bad)" data-v="0">❌ Yolg‘on</button>
+  </div>
+  <div class="feedback" id="g2f"></div>
+  <button class="btn" id="g2next" style="margin-top:6px;font-size:24px;padding:12px 26px">Keyingisi ▶</button>
+ </section>
+
+ <!-- 9 Wheel -->
+ <section class="slide">
+  <h2 style="margin-bottom:10px">🎡 Omad g‘ildiragi</h2>
+  <div class="row" style="align-items:center;gap:60px">
+   <div id="wheelWrap"><div id="pin">🔻</div><svg id="wheel" viewBox="-100 -100 200 200"></svg></div>
+   <div class="wq">
+    <p id="wqText" style="font-size:38px;font-weight:800">Aylantiring — savol chiqadi! Jamoa 30 soniyada javob beradi.</p>
+    <p id="wqAns" style="font-size:30px;color:#047857;font-weight:800;opacity:0;transition:.3s"></p>
+    <div class="row" style="justify-content:flex-start;gap:16px"><button class="btn" id="spin" style="background:var(--pink)">🎡 Aylantir!</button><button class="btn" id="showAns" style="background:var(--net)">👀 Javob</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 10 Final -->
+ <section class="slide">
+  <h2>🏆 Kim yutdi?</h2>
+  <div class="podium" id="podium"></div>
+  <button class="btn" id="winBtn" style="background:var(--key);color:var(--ink)">🎉 G‘olibni ochish</button>
+  <div class="hw">
+   <div>🏠 <b>Uyga vazifa:</b> maktabimiz «uyi»ni chizing — kim ichkarida (intranet), kim mehmon (ekstranet)?</div>
+   <div>🎟️ <b>Chiqish chiptasi:</b> «Bugun men … ni bilib oldim» — bitta jumla yozing.</div>
+  </div>
+ </section>
+
+ <div id="bottom"><button class="nav" id="prev">◀</button><div id="dots"></div><button class="nav" id="next">▶</button></div>
+ <canvas id="confetti"></canvas>
+ <div id="toast"></div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* sound */
+let AC,muted=false;
+function tone(f,d=.15,t='triangle',v=.15,w=0){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}catch(e){}}
+const ok=()=>{tone(660,.12);tone(990,.22,'triangle',.15,.1)},bad=()=>tone(180,.3,'sawtooth',.08),win=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.15,i*.14));
+window.ding=()=>tone(880,.15,'sine',.12);
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊'};
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+/* teams */
+const S=[0,0],NAMES=['💾 Bitlar','🚀 Baytlar'];
+$$('.team').forEach(t=>t.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+t.dataset.i,d=+b.dataset.d;S[i]=Math.max(0,S[i]+d);$('b',t);t.querySelector('b').textContent=S[i];t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),250);d>0?(ok(),toast(NAMES[i]+' +1 ⭐')):bad()});
+
+/* nav */
+const slides=$$('.slide');let cur=-1;
+$('#dots').innerHTML=slides.map(()=>'<i></i>').join('');
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;cur=n;slides.forEach((s,i)=>s.classList.toggle('on',i===n));$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===n));if(slides[n]._in)slides[n]._in()}
+window.go=go;$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft')go(cur-1)});
+
+/* knock */
+$$('.knock').forEach(k=>k.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=k.nextElementSibling,who=b.textContent;
+ if(b.dataset.ok==='1'){a.style.color='var(--ok)';a.textContent=k.dataset.k==='in'?`✅ ${who}: «Kiring, siz o‘zimiznikisiz!»`:`🔑 ${who}: «Mana kalitingiz — faqat o‘z xonangizga!»`;ok()}
+ else{a.style.color='var(--bad)';a.textContent=who.includes('Xaker')?`⛔ ${who}: «Qulf + parol = kira olmaysiz! 🧱»`:`⛔ ${who}: «Kechirasiz, bu faqat xodimlar uchun!»`;bad()}});
+
+/* features */
+$$('.feat').forEach(f=>f.onclick=()=>{if(!f.classList.contains('open')){f.classList.add('open');ok()}});
+
+/* timer */
+$$('.timer').forEach(t=>{const tot=+t.dataset.s;let l=tot,iv=null;const d=()=>t.textContent=l>0?`⏱ ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`:'⏰ Vaqt tugadi!';
+ t.onclick=()=>{if(iv){clearInterval(iv);iv=null;return}if(l<=0){l=tot;t.classList.remove('end');d();return}iv=setInterval(()=>{l--;d();if(l<=5&&l>0)tone(1000,.05,'square',.05);if(l<=0){clearInterval(iv);iv=null;t.classList.add('end');[0,.25,.5].forEach(w=>tone(880,.18,'square',.08,w))}},1000)};t._r=()=>{clearInterval(iv);iv=null;l=tot;t.classList.remove('end');d()}});
+
+/* game 1 */
+const G1=[['🏦','Bank xodimlari ichki hisobot portalida ishlaydi','in'],['▶️','YouTube’da dars videosini ko‘rasiz','net'],['📒','Ota-ona elektron kundalikda bahoni ko‘radi','ex'],['📄','Direktor o‘qituvchilarga ichki buyruq yuboradi','in'],['☀️','Ob-havo saytini ochasiz','net'],['🚚','Yetkazib beruvchi zavod portalida buyurtma oladi','ex'],['📚','Vikipediyadan maqola o‘qiysiz','net'],['🏭','Zavod ishchilari ichki ish jadvalini ko‘radi','in']];
+let g1=0,g1s=0,g1lock=false;
+function g1show(){const c=$('#g1card');c.className='gcard';if(g1>=G1.length){c.querySelector('.e').textContent='🎉';c.querySelector('p').textContent=`Tugadi! ${g1s} ta to‘g‘ri javob. Barakalla!`;$('#g1f').textContent='🔄 Qaytadan o‘ynash uchun kartani bosing';if(g1s>=6){confetti();win()}return}
+ c.querySelector('.e').textContent=G1[g1][0];c.querySelector('p').textContent=G1[g1][1];$('#g1n').textContent=`${g1+1}/${G1.length}`;$('#g1s').textContent=`✅ ${g1s}`;$('#g1f').textContent='';c.style.animation='none';void c.offsetWidth;c.style.animation='pop .4s'}
+$('#g1card').onclick=()=>{if(g1>=G1.length){g1=0;g1s=0;g1show()}};
+$$('#g1 .choice').forEach(b=>b.onclick=()=>{if(g1lock||g1>=G1.length)return;g1lock=true;const c=$('#g1card'),right=G1[g1][2],nm={in:'🏠 Intranet',ex:'🔑 Ekstranet',net:'🌍 Internet'};
+ c.style.animation='';if(b.dataset.c===right){g1s++;c.classList.add('ok');$('#g1f').style.color='var(--ok)';$('#g1f').textContent='✅ To‘g‘ri! Zo‘r!';ok()}else{c.classList.add('no');$('#g1f').style.color='var(--bad)';$('#g1f').textContent='❌ Yo‘q, bu — '+nm[right];bad()}
+ $('#g1s').textContent=`✅ ${g1s}`;setTimeout(()=>{g1++;g1lock=false;g1show()},1300)});
+$('#g1')._in=()=>{$('#g1 .timer')._r()};g1show();
+
+/* game 2 */
+const G2=[['Intranetga istalgan odam kira oladi.',0,'Yo‘q! Faqat tashkilot xodimlari kiradi 🔒'],['Internetning bitta egasi bor.',0,'Yo‘q! Internet hech kimga tegishli emas 👑'],['Elektron kundalik — ekstranetga misol.',1,'Rost! Ota-ona o‘z kaliti bilan kiradi 🔑'],['1969-yilda Internet 4 ta kompyuterdan boshlangan.',1,'Rost! U ARPANET deb atalgan 🖥️'],['Har bir kompyuterning Internetda o‘z manzili (IP) bor.',1,'Rost! Xuddi uy manzili kabi 📍'],['Ekstranetga kirgan mehmon hamma narsani ko‘ra oladi.',0,'Yo‘q! Faqat o‘ziga tegishli qismini 🚪']];
+let g2=0,g2s=0,g2done=false;
+function g2show(){g2done=false;$('#g2q').textContent=G2[g2][0];$('#g2n').textContent=`${g2+1}/${G2.length}`;$('#g2s').textContent=`✅ ${g2s}`;$('#g2f').textContent=''}
+$$('#g2 .tfb').forEach(b=>b.onclick=()=>{if(g2done)return;g2done=true;const r=+b.dataset.v===G2[g2][1];if(r)g2s++;$('#g2f').style.color=r?'var(--ok)':'var(--bad)';$('#g2f').textContent=(r?'✅ ':'❌ ')+G2[g2][2];$('#g2s').textContent=`✅ ${g2s}`;r?ok():bad()});
+$('#g2next').onclick=()=>{g2++;if(g2>=G2.length){toast(`🎉 ${g2s}/${G2.length} to‘g‘ri!`);if(g2s>=5)confetti();g2=0;g2s=0}g2show()};g2show();
+
+/* wheel */
+const WQ=[['Intranetga 1 ta misol ayting','Masalan: bankning ichki portali, maktab ichki serveri'],['Ekstranetga 1 ta misol ayting','Masalan: elektron kundalik, hamkorlar portali'],['Internetning egasi kim?','Hech kim! U markazlashmagan'],['Internetning 2 ta xususiyatini ayting','Global, tez, egasi yo‘q, manzilli, multimedia'],['Uy, mehmon, ko‘cha — qaysi biri Internet?','Ko‘cha 🌍 — hamma uchun ochiq'],['🎁 BONUS! Jamoaga +1 ball','Tabriklaymiz! 🎉'],['Intranetga kimlar kira oladi?','Faqat tashkilot xodimlari'],['IP-manzil nima?','Kompyuterning Internetdagi manzili']];
+const cols=['#3B82F6','#F59E0B','#10B981','#EC4899','#8B5CF6','#EF4444','#06B6D4','#84CC16'];
+const W=$('#wheel'),n=WQ.length;let svg='';
+for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;svg+=`<path d="M0 0 L${95*Math.cos(a0)} ${95*Math.sin(a0)} A95 95 0 0 1 ${95*Math.cos(a1)} ${95*Math.sin(a1)} Z" fill="${cols[i]}" stroke="#fff" stroke-width="2"/>`;const am=(a0+a1)/2;svg+=`<text x="${62*Math.cos(am)}" y="${62*Math.sin(am)+7}" text-anchor="middle" font-size="22" fill="#fff" font-weight="800" font-family="Baloo 2">${i===5?'🎁':i+1}</text>`}
+W.innerHTML=svg+'<circle r="16" fill="#fff"/><text y="7" text-anchor="middle" font-size="18">⭐</text>';
+let rot=0,spinning=false,wi=-1;
+$('#spin').onclick=()=>{if(spinning)return;spinning=true;$('#wqAns').style.opacity=0;$('#wqText').textContent='🎡 Aylanmoqda...';const k=Math.floor(Math.random()*n);rot+=360*5+(360-(k+.5)*360/n)-(rot%360);W.style.transform=`rotate(${rot}deg)`;
+ let c=0;const iv=setInterval(()=>{tone(500+c%5*60,.03,'square',.04);if(++c>30)clearInterval(iv)},120);
+ setTimeout(()=>{spinning=false;wi=k;$('#wqText').textContent=WQ[k][0];$('#wqAns').textContent='💡 '+WQ[k][1];win();if(k===5){$('#wqAns').style.opacity=1;confetti()}},4100)};
+$('#showAns').onclick=()=>{if(wi>=0){$('#wqAns').style.opacity=1;ding()}};
+
+/* final */
+function podium(show){const mx=Math.max(1,...S);$('#podium').innerHTML=[0,1].map(i=>`<div class="pod" style="background:${i?'var(--pink)':'var(--home)'};height:${show?100+S[i]/mx*180:120}px"><div style="font-size:26px;font-weight:800">${NAMES[i]}</div><b>${show?S[i]:'?'}</b></div>`).join('')}
+slides[slides.length-1]._in=()=>podium(false);
+$('#winBtn').onclick=()=>{podium(true);win();confetti();toast(S[0]===S[1]?'🤝 Durang! Ikkalangiz ham zo‘r!':`🏆 G‘olib: ${S[0]>S[1]?NAMES[0]:NAMES[1]}!`)};
+
+/* confetti */
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=1600;c.height=900;const cl=['#3B82F6','#F59E0B','#10B981','#EC4899','#FACC15'];const P=[...Array(200)].map(()=>({x:800,y:450,vx:(Math.random()-.5)*28,vy:-Math.random()*24-6,r:Math.random()*9+6,c:cl[Math.random()*5|0],a:0}));let f=0;
+ (function t(){x.clearRect(0,0,1600,900);P.forEach(p=>{p.vy+=.6;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<160)requestAnimationFrame(t);else x.clearRect(0,0,1600,900)})()}
+window.confetti=confetti;
+go(0);
+})();
+</script>
+</body>
+</html>
